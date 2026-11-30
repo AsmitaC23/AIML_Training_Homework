@@ -5,12 +5,13 @@ from src.api.service import risk_label
 
 router = APIRouter(prefix="/v2", tags=["v2"])
 
+
 def _prediction(probability: float, version: str) -> PredictionV2:
     return PredictionV2(
         churn_probability=probability,
         risk=risk_label(probability),
         model_version=version,
-        prediction_status="completed"
+        prediction_status="completed",
     )
 
 
