@@ -1,4 +1,3 @@
-
 """Download or copy a model to a specified destination."""
 
 import argparse
