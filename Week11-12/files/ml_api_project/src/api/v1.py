@@ -19,6 +19,7 @@ def predict_batch(body: BatchRequest, request: Request):
     scores = request.app.state.service.predict_proba([c.model_dump() for c in body.customers])
     return BatchV1(scores=scores)
 
+
 @router.get("/model-info")
 def model_info(request: Request):
     metadata_path = Path(request.app.state.model_dir) / "metadata.json"
@@ -30,4 +31,6 @@ def model_info(request: Request):
         )
 
     with metadata_path.open("r", encoding="utf-8") as file:
-        return json.load(file)
+        meta_file = json.load(file)
+        return meta_file
+    print(f"meta_File is loaded : {meta_file}")
