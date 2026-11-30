@@ -82,14 +82,13 @@ def test_startup_fails_clearly_without_a_model(tmp_path):
         with TestClient(create_app(tmp_path)):
             pass
 
+
 def test_v1_model_info(client):
     response = client.get("/v1/model-info")
 
     assert response.status_code == 200
 
     metadata_path = client.app.state.model_dir / "metadata.json"
-    expected_metadata = json.loads(
-        metadata_path.read_text(encoding="utf-8")
-    )
+    expected_metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
 
     assert response.json() == expected_metadata
