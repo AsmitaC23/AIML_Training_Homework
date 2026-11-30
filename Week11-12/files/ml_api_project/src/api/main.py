@@ -18,8 +18,9 @@ def create_app(model_dir=MODEL_DIR) -> FastAPI:
         yield
 
     app = FastAPI(title="Churn API", version="2.0.0", lifespan=lifespan)
-    
+
     app.state.model_dir = model_dir
+
     @app.middleware("http")
     async def add_instance_header(request: Request, call_next):
         response = await call_next(request)
